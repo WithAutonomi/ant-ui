@@ -253,6 +253,14 @@ jobs:
             -O appimagetool
           chmod +x appimagetool
 
+          # The extracted AppDir comes out with 0700 directories. appimagetool
+          # (continuous build 370, 2026-11-06) now refuses to pack an AppDir
+          # whose root other users can't read and execute, and warns about
+          # every subdirectory. Give everything a+rX, as appimagetool
+          # suggests, so any user can run the image. Files that are already
+          # executable stay executable, and nothing becomes writable.
+          chmod -R a+rX squashfs-root
+
           rm "$APPIMAGE"
           ARCH=x86_64 ./appimagetool --appimage-extract-and-run \
             squashfs-root "$APPIMAGE"
