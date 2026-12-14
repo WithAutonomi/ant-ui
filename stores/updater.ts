@@ -78,9 +78,9 @@ export const useUpdaterStore = defineStore('updater', {
       this.checking = true
       try {
         // Custom Tauri command (see src-tauri/src/updater_channel.rs).
-        // Honours the prerelease_channel flag in AppConfig — stable users go
-        // through the standard /releases/latest/... redirect; pre-release
-        // testers get the latest tag including pre-releases via the GitHub API.
+        // Honours the prerelease_channel flag in AppConfig — stable users read
+        // the stable feed on downloads.autonomi.com; pre-release testers read
+        // the feed that names the newest release of any kind.
         const meta = await invoke<UpdateMetadata | null>('check_for_update_custom')
         this.lastCheckedAt = Date.now()
         if (meta) {

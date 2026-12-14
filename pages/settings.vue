@@ -636,8 +636,8 @@
         <button class="text-xs text-autonomi-blue hover:underline" @click="tauriOpenUrl('https://autonomi.com')">
           autonomi.com
         </button>
-        <button class="text-xs text-autonomi-blue hover:underline" @click="tauriOpenUrl('https://github.com/WithAutonomi')">
-          GitHub
+        <button class="text-xs text-autonomi-blue hover:underline" @click="tauriOpenUrl('https://code.autonomi.com')">
+          code.autonomi.com
         </button>
       </div>
     </div>
