@@ -1,6 +1,6 @@
 {
   "name": "ant-gui",
-  "version": "0.9.10-rc.3",
+  "version": "0.9.10-rc.4",
   "private": true,
   "type": "module",
   "engines": {
