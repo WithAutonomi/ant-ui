@@ -26,8 +26,8 @@ pub struct AppConfig {
     #[serde(default = "default_upload_concurrency")]
     pub upload_concurrency: u32,
     /// Opt-in to pre-release auto-updates (rc / beta builds). Off by default;
-    /// internal-tester convenience. The endpoint URL is resolved once at app
-    /// init from this flag, so toggling requires an app restart to take effect.
+    /// internal-tester convenience. Read at every update check; the automatic
+    /// check runs at launch, so a toggle shows up after a restart.
     #[serde(default)]
     pub prerelease_channel: bool,
     /// User-chosen UI locale (e.g. "en", "ja"). `None` means "follow system":
