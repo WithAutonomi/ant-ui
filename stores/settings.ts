@@ -62,10 +62,10 @@ export const useSettingsStore = defineStore('settings', {
     themeMode: 'dark' as ThemeMode,
     uploadConcurrency: 1,
     /** Auto-update channel selector. Off → stable releases only.
-     *  On → next app launch resolves the latest release including pre-releases
-     *  (rc/beta) via the GitHub API. The endpoint is captured at app init, so
-     *  toggling this requires an app restart to take effect — the Settings UI
-     *  shows a hint banner when the live value differs from the boot value. */
+     *  On → update checks read the feed that names the newest release of any
+     *  kind (rc/beta included). The automatic check runs at launch, so the
+     *  Settings UI shows a "restart to apply" hint banner when the live value
+     *  differs from the boot value. */
     prereleaseChannel: false,
     /** Snapshot of `prereleaseChannel` at app boot — drives the "restart to
      *  apply" hint banner. Set once during loadConfig. */

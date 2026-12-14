@@ -99,7 +99,7 @@ on Ubuntu (where our CI builds the release AppImage) but break on Arch
 because of hard-coded paths upstream. If you only need to run the app
 locally, the `.deb`/`.rpm`/portable archive are the supported paths from
 source; if you need an AppImage specifically, grab the prebuilt one from
-[Releases](https://github.com/WithAutonomi/ant-ui/releases).
+[downloads.autonomi.com](https://downloads.autonomi.com/autonomi-app/linux-appimage).
 
 ### Debian / Ubuntu
 
