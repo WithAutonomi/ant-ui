@@ -411,7 +411,14 @@ jobs:
             --pattern "$ASSET" \
             --dir "$RUNNER_TEMP"
 
-          cd "$RUNNER_TEMP" && unzip -o "$ASSET"
+          # The windows-2022 image of 2026-12-07 ships a Git Bash without
+          # unzip, so fall back to 7-Zip, which the image always carries.
+          cd "$RUNNER_TEMP"
+          if command -v unzip >/dev/null 2>&1; then
+            unzip -o "$ASSET"
+          else
+            7z x -y "$ASSET"
+          fi
           cp "$RUNNER_TEMP/ant-${ANT_VERSION}-${TARGET}/ant.exe" \
             "$GITHUB_WORKSPACE/src-tauri/binaries/ant-${TARGET}.exe"
           echo "Sidecar ready: src-tauri/binaries/ant-${TARGET}.exe"
